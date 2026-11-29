@@ -109,6 +109,18 @@ main:focus{outline:none}
 @media(max-width:820px){.menu{display:block}#menu{display:none;position:absolute;top:64px;left:0;right:0;background:rgba(10,18,38,.97);border-bottom:1px solid var(--line);padding:12px 24px 20px;flex-direction:column;gap:4px}#menu.open{display:flex}#menu a{margin:0;padding:12px 0}#menu .cta-n{align-self:flex-start;margin-top:6px}}
 @media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.strip div{animation:none}}
 @media(max-width:820px){.hero{grid-template-columns:1fr;padding:56px 24px 64px;gap:36px}.mono{order:-1;max-width:260px;aspect-ratio:4/5}nav a:not(.logo){margin-left:14px}nav .hide{display:none}section{padding:68px 0}body{font-size:17px}}
+
+.enquiry{margin:8px 0 10px;display:grid;gap:16px;max-width:720px}
+.enquiry .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:640px){.enquiry .row2{grid-template-columns:1fr}}
+.enquiry label{display:block;font:700 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.enquiry input,.enquiry select,.enquiry textarea{width:100%;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--ivory);font:16px/1.5 var(--sans)}
+.enquiry input:focus,.enquiry select:focus,.enquiry textarea:focus{outline:none;border-color:var(--gold)}
+.enquiry textarea{min-height:130px;resize:vertical}
+.enquiry .btn{border:none;cursor:pointer;font:600 14px/1 var(--sans)}
+.form-note{font:14px/1.6 var(--sans);color:var(--mute);margin-top:4px}
+.form-note.ok{color:var(--gold)}
+.hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
 </style>
 </head>
 <body>
@@ -224,6 +236,23 @@ main:focus{outline:none}
 <span class="eyebrow rv">Contact &amp; opportunities</span>
 <h2 class="rv">Have an idea? Let's build it.</h2>
 <p class="sub rv">Tell me what you sell or what's slowing your business down.</p>
+<form class="enquiry rv" id="enquiry" action="https://formsubmit.co/buchtech@proton.me" method="POST">
+<input type="hidden" name="_subject" value="New enquiry from promise-michael site">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="true">
+<input type="hidden" name="_next" value="https://dahboss-001.github.io/promise-michael/?sent=1#contact">
+<input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="row2">
+<div><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
+<div><label for="f-email">Your email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+</div>
+<div><label for="f-topic">What do you need?</label><select id="f-topic" name="topic"><option>A website or web app</option><option>AI &amp; automation</option><option>An online store</option><option>Something else</option></select></div>
+<div><label for="f-msg">Tell me about it</label><textarea id="f-msg" name="message" required placeholder="What do you sell, or what is slowing your business down?"></textarea></div>
+<div><button class="btn fill" type="submit">Send enquiry</button></div>
+<p class="form-note" id="formstatus" role="status">Goes straight to Promise's inbox. No newsletters, nothing shared.</p>
+</form>
+
+<p class="sub rv" style="margin:44px 0 18px;font-size:15px">Or reach me directly:</p>
 <div class="contact rv">
 <a href="mailto:buchtech@proton.me?subject=Project%20enquiry"><small>Email</small>buchtech@proton.me</a>
 <a href="https://wa.me/2349074644725?text=Hi%20Promise%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener"><small>WhatsApp</small>+234 907 464 4725</a>
@@ -245,5 +274,10 @@ var mb=document.getElementById('mbtn'),mn=document.getElementById('menu');mb.add
 var bar=document.getElementById('bar');
 function prog(){var h=document.documentElement.scrollHeight-innerHeight;bar.style.width=(h>0?scrollY/h*100:0)+'%'}
 sweep();addEventListener('load',sweep);setTimeout(sweep,600);addEventListener('scroll',function(){sweep();prog()},{passive:true});
+var ef=document.getElementById('enquiry'),fs=document.getElementById('formstatus');
+if(location.search.indexOf('sent=1')>-1){fs.textContent='Thanks, your enquiry is on its way. Promise replies by email.';fs.classList.add('ok')}
+ef.addEventListener('submit',function(ev){ev.preventDefault();var g=function(id){return document.getElementById(id).value},hp=ef.querySelector('.hp');if(hp.value){return}fs.textContent='Sending...';fs.classList.remove('ok');
+fetch('https://formsubmit.co/ajax/buchtech@proton.me',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({name:g('f-name'),email:g('f-email'),topic:g('f-topic'),message:g('f-msg'),_subject:'New enquiry from promise-michael site',_template:'table',_honey:hp.value})}).then(function(r){if(!r.ok){throw new Error('bad')};return r.json()}).then(function(){ef.reset();fs.textContent='Thanks, your enquiry is on its way. Promise replies by email.';fs.classList.add('ok')}).catch(function(){fs.textContent='Something went wrong sending that. Please email buchtech@proton.me directly instead.'})});
+
 </script>
 </body></html>
